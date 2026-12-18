@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحاسبات الذكية | أدوات يومية سريعة</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        header h1 {
+            color: #0d6efd;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        header p {
+            color: #666;
+            font-size: 1rem;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: none;
+            background-color: #e9ecef;
+            color: #333;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: none;
+        }
+        .card.active {
+            display: block;
+        }
+        .card h2 {
+            margin-bottom: 15px;
+            color: #222;
+            font-size: 1.4rem;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button.calc-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #198754;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button.calc-btn:hover {
+            background-color: #157347;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e7f1ff;
+            border-right: 5px solid #0d6efd;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: none;
+        }
+        .result.loss {
+            background-color: #f8d7da;
+            border-right-color: #dc3545;
+            color: #842029;
+        }
+        .result.profit {
+            background-color: #d1e7dd;
+            border-right-color: #198754;
+            color: #0f5132;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الحاسبات الذكية</h1>
+        <p>أدوات حسابية يومية بسيطة وسريعة ومجانية</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'profit')">الربح والخسارة</button>
+        <button class="tab-btn" onclick="openTab(event, 'percent')">النسبة المئوية</button>
+        <button class="tab-btn" onclick="openTab(event, 'age')">حساب العمر</button>
+    </div>
+
+    <!-- حاسبة الربح والخسارة -->
+    <div id="profit" class="card active">
+        <h2>حاسبة الربح والخسارة</h2>
+        <div class="form-group">
+            <label>سعر الشراء / التكلفة:</label>
+            <input type="number" id="costPrice" placeholder="مثال: 100">
+        </div>
+        <div class="form-group">
+            <label>سعر البيع:</label>
+            <input type="number" id="sellPrice" placeholder="مثال: 125">
+        </div>
+        <button class="calc-btn" onclick="calcProfit()">احسب الآن</button>
+        <div id="profitResult" class="result"></div>
+    </div>
+
+    <!-- حاسبة النسبة المئوية -->
+    <div id="percent" class="card">
+        <h2>حاسبة النسبة المئوية</h2>
+        <div class="form-group">
+            <label>النسبة المئوية (%):</label>
+            <input type="number" id="percentValue" placeholder="مثال: 15">
+        </div>
+        <div class="form-group">
+            <label>من المبلغ / الرقم:</label>
+            <input type="number" id="totalAmount" placeholder="مثال: 200">
+        </div>
+        <button class="calc-btn" onclick="calcPercent()">احسب النسبة</button>
+        <div id="percentResult" class="result"></div>
+    </div>
+
+    <!-- حاسبة العمر -->
+    <div id="age" class="card">
+        <h2>حاسبة العمر</h2>
+        <div class="form-group">
+            <label>تاريخ ميلادك:</label>
+            <input type="date" id="birthDate">
+        </div>
+        <button class="calc-btn" onclick="calcAge()">احسب عمري</button>
+        <div id="ageResult" class="result"></div>
+    </div>
+
+    <footer>
+        <p>© 2026 الحاسبات الذكية - جميع الحقوق محفوظة</p>
+    </footer>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        const cards = document.querySelectorAll('.card');
+        const btns = document.querySelectorAll('.tab-btn');
+        cards.forEach(c => c.classList.remove('active'));
+        btns.forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+
+    function calcProfit() {
+        const cost = parseFloat(document.getElementById('costPrice').value);
+        const sell = parseFloat(document.getElementById('sellPrice').value);
+        const res = document.getElementById('profitResult');
+        res.className = 'result';
+        res.style.display = 'block';
+
+        if (isNaN(cost) || isNaN(sell) || cost <= 0) {
+            res.textContent = 'الرجاء إدخال أرقام صحيحة (التكلفة أكبر من صفر).';
+            return;
+        }
+
+        const diff = sell - cost;
+        const pct = ((diff / cost) * 100).toFixed(2);
+
+        if (diff > 0) {
+            res.classList.add('profit');
+            res.textContent = `ربح صافي: ${diff.toFixed(2)} (بنسبة +${pct}%)`;
+        } else if (diff < 0) {
+            res.classList.add('loss');
+            res.textContent = `خسارة: ${Math.abs(diff).toFixed(2)} (بنسبة ${pct}%)`;
+        } else {
+            res.textContent = 'لا يوجد ربح أو خسارة (نقطة تعادل).';
+        }
+    }
+
+    function calcPercent() {
+        const p = parseFloat(document.getElementById('percentValue').value);
+        const total = parseFloat(document.getElementById('totalAmount').value);
+        const res = document.getElementById('percentResult');
+        res.className = 'result';
+        res.style.display = 'block';
+
+        if (isNaN(p) || isNaN(total)) {
+            res.textContent = 'الرجاء إدخال النسبة والرقم بشكل صحيح.';
+            return;
+        }
+
+        const value = (p / 100) * total;
+        res.textContent = `${p}% من ${total} يساوي: ${value.toFixed(2)}`;
+    }
+
+    function calcAge() {
+        const birthInput = document.getElementById('birthDate').value;
+        const res = document.getElementById('ageResult');
+        res.className = 'result';
+        res.style.display = 'block';
+
+        if (!birthInput) {
+            res.textContent = 'الرجاء اختيار تاريخ ميلادك أولاً.';
+            return;
+        }
+
+        const birth = new Date(birthInput);
+        const today = new Date();
+
+        if (birth > today) {
+            res.textContent = 'تاريخ الميلاد لا يمكن أن يكون في المستقبل!';
+            return;
+        }
+
+        let years = today.getFullYear() - birth.getFullYear();
+        let months = today.getMonth() - birth.getMonth();
+        let days = today.getDate() - birth.getDate();
+
+        if (days < 0) {
+            months--;
+            const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+            days += prevMonth.getDate();
+        }
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        res.textContent = `عمرك هو: ${years} سنة و ${months} شهر و ${days} يوم.`;
+    }
+</script>
+
+</body>
+</html>
